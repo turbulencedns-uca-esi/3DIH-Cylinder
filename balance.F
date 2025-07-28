@@ -206,7 +206,7 @@ c
 
       if(myid.eq.0) then
       volt = 1.d0/(pi*alx3*r0**2*dx2*dx3)
-      nute = nute*volt + 1
+      nute = nute*volt
       nuth = nuth*volt 
       open(92,file='nusse3.out',status='unknown',access='sequential',
      & position='append')
