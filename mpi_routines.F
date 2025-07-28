@@ -608,8 +608,6 @@ c================================================
       character*70 :: filnam1
       character*10 :: dsetname
 
-      write(*,*) ks,ke
-
       comm = MPI_COMM_WORLD
       info = MPI_INFO_NULL
 
