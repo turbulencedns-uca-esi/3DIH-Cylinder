@@ -1,0 +1,10 @@
+# build
+*.o
+*.mod
+boutnp
+# written by a run
+*.out
+*.h5
+*.xmf
+input_used.nml
+continua_grid.dat

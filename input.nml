@@ -1,0 +1,58 @@
+! Run parameters (Fortran namelist). Entries can come in any order
+! inside a group, "!" starts a comment, and anything left out keeps
+! its default (see README.md).
+
+&grid
+  nth = 64, nr = 64, nz = 64     ! cells in theta (even), r and z
+  radius = 0.5, height = 1.0     ! cylinder size
+  istr_r = 7, str_r = 0.22       ! r grid: 0 uniform, 7 clustered at the side wall
+  istr_z = 6, str_z = 54         ! z grid: 0 uniform, 6 clipped Chebyshev, 7 blend
+/
+
+&timestep
+  dt = 1.0e-3          ! first (or fixed) time step
+  idtv = 1             ! 1: variable dt from cflmax, capped at dtmax; 0: fixed dt
+  cflmax = 1.2
+  dtmax = 0.03
+  cfllim = 1.0         ! fixed dt only: stop if CFL exceeds this
+  tmax = 50.0          ! final time (counted from the restart time)
+  ntst = 10000         ! maximum number of steps
+  walltimemax = 23.75  ! hours; restart files are written before stopping
+  tout = 0.01          ! interval for averages, statistics and checks
+  resid = 1.0e-3       ! stop if the divergence exceeds this
+  nsst = 3             ! 3: RK3, 1: Adams-Bashforth
+/
+
+&physics
+  rayleigh = 1.0e7
+  prandtl = 1.0
+  inv_ekman = 0.0      ! 1/Ek = 2 Omega H^2/nu (0: no rotation)
+  buoyancy = 1         ! 0: no buoyancy, temperature is a passive scalar
+/
+
+&walls                 ! 1: no-slip, 0: free-slip
+  noslip_lower = 1, noslip_upper = 1, noslip_side = 1
+/
+
+&run
+  nread = 0            ! 0: new run, 1: restart from continua_*
+  ireset = 0           ! 1: set the time to 0 and restart the log files
+  debug = 0            ! 1: print the sum of every field at each substep
+/
+
+&output
+  tframe = 0.05        ! interval for slices and 3D snapshots
+  tsta = 0.0           ! start of statistics and slices
+  staread = 0          ! 1: continue statistics from stafield_*.h5
+  stats = 1            ! statistics on the (r,z) plane, rms_vel.out
+  dissipation = 1      ! dissipation rates, nusse3.out
+  slices = 1           ! probes, rings and slices in stst2/
+  movie = 0            ! 3D temperature snapshots in movie/
+  movie_skip = 4       ! ... with one point every movie_skip
+/
+
+&probes
+  z_probe = 0.5, 0.49          ! heights of the two sets of probes
+  r_probe = 0.01, 0.08, 0.16   ! their radii; the rings are at the last one
+  z_slab = 0.25                ! ring heights: z_slab and height - z_slab
+/

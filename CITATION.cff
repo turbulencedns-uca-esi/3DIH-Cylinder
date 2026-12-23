@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, together with the papers listed under references."
+title: "3DIH-Cylinder: DNS of internally heated convection in a cylinder"
+abstract: "Fortran 90 + MPI finite-difference DNS of convection driven by uniform internal heating in a closed cylinder, with optional rotation, based on the scheme of Verzicco and Orlandi (1996)."
+type: software
+authors:
+  - family-names: Ostilla-Mónico
+    given-names: Rodolfo
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/turbulencedns-uca-esi/3DIH-Cylinder"
+keywords:
+  - internally heated convection
+  - rotating convection
+  - direct numerical simulation
+  - cylindrical coordinates
+  - Fortran
+  - MPI
+references:
+  - type: article
+    title: "A pencil distributed finite difference code for strongly turbulent wall-bounded flows"
+    authors:
+      - family-names: van der Poel
+        given-names: Erwin P.
+      - family-names: Ostilla-Mónico
+        given-names: Rodolfo
+      - family-names: Donners
+        given-names: John
+      - family-names: Verzicco
+        given-names: Roberto
+    journal: Computers & Fluids
+    volume: 116
+    start: 10
+    end: 16
+    year: 2015
+    doi: 10.1016/j.compfluid.2015.04.007
+  - type: article
+    title: "A finite-difference scheme for three-dimensional incompressible flows in cylindrical coordinates"
+    authors:
+      - family-names: Verzicco
+        given-names: Roberto
+      - family-names: Orlandi
+        given-names: Paolo
+    journal: Journal of Computational Physics
+    volume: 123
+    start: 402
+    end: 414
+    year: 1996
+    doi: 10.1006/jcph.1996.0033

@@ -1,76 +1,55 @@
-
-#=====================================================
-# Note: use -C=all to catch array out of bounds errors
-#============================================================================ 
-# Compiler options -qrealsize=8
-#============================================================================
-#FC = mpif90 -Ofast -cpp -Wall -fdefault-real-8 -fbounds-check -fdefault-double-8 -fopenmp
-FC = h5pfc -O3 -cpp -fdefault-real-8 -fdefault-double-8 -fno-openmp  -fallow-argument-mismatch
-
-#FC = h5pfc -O3 -qautodbl=dbl4 -qwarn64 -qtune=auto -qfixed=72
-#FC += -qarch=auto -qstrict -WF,-qfpp -compiler xlf90_r -qsmp=noomp
-#FC = h5pfc -O0 -qautodbl=dbl4 -qwarn64 -qtune=auto -qfixed=72
-#FC += -qarch=auto -qstrict -WF,-qfpp -compiler xlf90_r -qsmp=noomp -g
-#FC = mpfort -qautodbl=dbl4 -qwarn64 -O0 -qstrict -WF,-qfpp -compiler xlf90_r -qfixed=72
-#FC += -g -qfullpath -qlinedebug -qtbtable -qsmp=noomp -WF,-DDEBUG 
-#FC += -WF,-DMPI, -WF,-DLIBM
-#FC += -WF,-DSTATS -WF,-DBALANCE
-#FC += -WF,-DDEBUG
-#FC = ftn -h noomp -O3 -hfp3 -s real64 -eZ
-FC += -DSTATS -DBALANCE -DFLUCT
-FC += -DMPI
-FC += -DSTATS2
-#FC += -DDEBUG
-#FC += -K trap=fp,inv
-
 #=======================================================================
-# Library
-#======================================================================
-#LINKS = -lfftw3 -lessl -llapack -lhdf5_fortran -lhdf5 -lgpfs -lz
-#LINKS = -L/usr/local/lib -llapack -lblas -lfftw3 -L/Users/evdp/Documents/Codes/libs/hdf5/lib -hdf5 -hdf5_fortran
-LINKS = -llapack -lblas -lfftw3
-#LINKS = -lfftw3 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core
-#============================================================================ 
-# make PROGRAM   
-#============================================================================
+#  Makefile: "make" builds the program boutnp
+#=======================================================================
+#  h5pfc is the compiler wrapper of parallel HDF5 (it calls mpif90).
+#  All run options are in input.nml: no preprocessor flags are needed.
+
+FC = h5pfc
+FFLAGS = -O3 -march=native -fallow-argument-mismatch
+#  one MPI process per core is the usual choice; for threads as well:
+#FFLAGS += -fopenmp
+#  to look for errors:
+#FFLAGS = -O0 -g -fbacktrace -fcheck=all -ffpe-trap=invalid,zero,overflow -fallow-argument-mismatch
+#  Intel compiler:
+#FFLAGS = -O3 -xHost
+
+LIBS = -lfftw3 -llapack -lblas
+#  Intel MKL (with FFTW):
+#LIBS = -lfftw3 -lmkl_intel_lp64 -lmkl_sequential -lmkl_core
 
 PROGRAM = boutnp
 
-OBJECTS = cfl.o coetar.o continua.o cordin.o densbo.o densmc.o \
-          divg.o divgck.o gcurv.o hdnl1.o hdnl2.o hdnl3.o \
-          hdnlro.o indic.o inirea.o initia.o inqpr.o invtr1.o \
-          invtr2.o invtr3.o invtrro.o matrix_transpose.o meshes.o \
-          mpi_routines.o ntrvb_line.o openfi.o outh.o outpf.o \
-          papero.o param.o phcalcTP.o prcalc.o radialgrid.o solq1i.o \
-          solq1j.o solq1k.o solq2i.o solq2j.o solq2k.o solq3i.o \
-          solq3j.o solq3k.o solroi.o solroj.o solrok.o \
-          tripvmy_line.o tsch.o updvp.o vmaxv.o wson.o \
-          stst.o balance.o phiniTP_intel.o interp.o stst2.o mkmov.o inimov.o
-
 MODULES = param.o
-#============================================================================ 
-# Linking    
-#============================================================================
 
-$(PROGRAM) : $(OBJECTS)
-	$(FC) $(OBJECTS) $(LINKS) -o $@
+OBJECTS = main.o ReadInputFile.o InitArrays.o OpenLogs.o QuitRoutine.o \
+          mpi_routines.o matrix_transpose.o HdfRoutines.o \
+          InitTimeMarchScheme.o CreateGrid.o InitPressureSolver.o \
+          SetTempBCs.o CreateInitialConditions.o \
+          ReadFlowField.o InterpolateGrid.o WriteFlowField.o \
+          TimeMarcher.o \
+          ExplicitTermsQT.o ExplicitTermsQR.o ExplicitTermsQZ.o \
+          ExplicitTermsTemp.o \
+          ImplicitAndUpdateQT.o ImplicitAndUpdateQR.o \
+          ImplicitAndUpdateQZ.o ImplicitAndUpdateTemp.o \
+          SolveImpEqnUpdate_QT.o SolveImpEqnUpdate_QR.o \
+          SolveImpEqnUpdate_QZ.o SolveImpEqnUpdate_Temp.o \
+          TridiagSolvers.o \
+          CalcLocalDivergence.o SolvePressureCorrection.o \
+          CorrectVelocity.o CorrectPressure.o \
+          CalcMaxCFL.o CheckMaxVel.o CheckDivergence.o WriteLogs.o \
+          GlobalQuantities.o CalcPlateNu.o CalcDissipationNu.o \
+          StatRoutines.o SlabDump.o Dump3DFiles.o
 
-#============================================================================
-#  Dependencies
-#============================================================================
+$(PROGRAM): $(MODULES) $(OBJECTS)
+	$(FC) $(FFLAGS) $(MODULES) $(OBJECTS) $(LIBS) -o $@
 
-param.o:   param.F 
-	$(FC) -c $(OP_COMP) param.F
+param.o: param.F90
+	$(FC) $(FFLAGS) -c $<
 
-%.o:   %.F $(MODULES)
-	$(FC) -c $(OP_COMP) $< 
-        
+%.o: %.F90 $(MODULES)
+	$(FC) $(FFLAGS) -c $<
 
-#============================================================================
-#  Clean up
-#============================================================================
+clean:
+	rm -f *.o *.mod $(PROGRAM)
 
-clean :
-	rm *.o 
-	rm *.i
-
+.PHONY: clean
