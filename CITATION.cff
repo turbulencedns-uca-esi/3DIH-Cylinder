@@ -7,7 +7,9 @@ authors:
   - family-names: Ostilla-Mónico
     given-names: Rodolfo
 version: 1.0.0
+date-released: 2026-12-23
 license: MIT
+doi: 10.5281/zenodo.25568426
 repository-code: "https://github.com/turbulencedns-uca-esi/3DIH-Cylinder"
 keywords:
   - internally heated convection

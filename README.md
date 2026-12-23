@@ -1,5 +1,7 @@
 # Internally heated convection in a cylinder
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25568426.svg)](https://doi.org/10.5281/zenodo.25568426)
+
 A Fortran 90 + MPI direct numerical simulation (DNS) code for convection driven by uniform internal heating in a closed cylinder, with optional rotation about the axis. It uses the cylindrical finite-difference scheme of Verzicco & Orlandi (1996) and follows the structure and routine names of AFiD.
 
 ## What it solves
@@ -122,7 +124,7 @@ The differences measure the resolution and the convergence in time.
 
 This code is released under the MIT License (see `LICENSE`).
 
-If you use it, please cite the version you ran (`CITATION.cff`, or the "Cite this repository" button on GitHub), and the method papers:
+If you use it, please cite the version you ran (`CITATION.cff`, or the "Cite this repository" button on GitHub; each GitHub release is archived on Zenodo with its own DOI, all versions: [10.5281/zenodo.25568426](https://doi.org/10.5281/zenodo.25568426)), and the method papers:
 
 - R. Verzicco and P. Orlandi, "A finite-difference scheme for three-dimensional incompressible flows in cylindrical coordinates", *J. Comput. Phys.* 123, 402–414 (1996), doi:10.1006/jcph.1996.0033
 - E. P. van der Poel, R. Ostilla-Mónico, J. Donners and R. Verzicco, "A pencil distributed finite difference code for strongly turbulent wall-bounded flows", *Computers & Fluids* 116, 10–16 (2015), doi:10.1016/j.compfluid.2015.04.007
