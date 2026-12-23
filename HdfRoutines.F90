@@ -36,13 +36,14 @@
 
       subroutine HdfSlab(lwrite,newfile,filnam,dsetname,nd,dims,cnt, &
                          off,ntot,var)
+                         use precision_mod, only: dp
       use mpih
       use hdf5
       implicit none
       logical, intent(in) :: lwrite,newfile
       character(*), intent(in) :: filnam,dsetname
       integer, intent(in) :: nd,dims(nd),cnt(nd),off(nd),ntot
-      real(8), intent(inout) :: var(ntot)
+      real(dp), intent(inout) :: var(ntot)
       integer :: hdf_error,rank
       integer(HID_T) :: file_id,filespace,memspace,dset,plist_id
       integer(HSIZE_T) :: hdims(nd),hcnt(nd),fdims(7),maxd(7),lens(1)
@@ -148,11 +149,12 @@
 !     n2d = 0 writes a 1D dataset
 
       subroutine HdfWriteReal1D(filnam,dsetname,n1d,n2d,var)
+      use precision_mod, only: dp
       use hdf5
       implicit none
       character(*), intent(in) :: filnam,dsetname
       integer, intent(in) :: n1d,n2d
-      real(8), intent(in) :: var(n1d*max(n2d,1))
+      real(dp), intent(in) :: var(n1d*max(n2d,1))
       integer :: hdf_error,nd
       integer(HID_T) :: file_id,space,dset
       integer(HSIZE_T) :: dims(2),lens(1)
@@ -173,10 +175,11 @@
       end subroutine HdfWriteReal1D
 
       subroutine HdfWriteScalar(filnam,dsetname,var)
+      use precision_mod, only: dp
       implicit none
       character(*), intent(in) :: filnam,dsetname
-      real(8), intent(in) :: var
-      real(8) :: buf(1)
+      real(dp), intent(in) :: var
+      real(dp) :: buf(1)
       buf(1) = var
       call HdfWriteReal1D(filnam,dsetname,1,0,buf)
       end subroutine HdfWriteScalar

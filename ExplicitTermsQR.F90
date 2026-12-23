@@ -17,9 +17,9 @@
       implicit none
       integer :: ic,jc,kc,kp,jp,jm
       integer :: ipp,imm,kmm,kpp,insy
-      real(8)    :: h22,hq2,h23,h11n
-      real(8)    :: q1e,q1w,q2s1, d11q2e
-      real(8)    :: coriol
+      real(dp)    :: h22,hq2,h23,h11n
+      real(dp)    :: q1e,q1w,q2s1, d11q2e
+      real(dp)    :: coriol
 !
 !     h term for the qr momentum equation at i+1/2,j,k+1/2
 !

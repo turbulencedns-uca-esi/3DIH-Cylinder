@@ -17,8 +17,8 @@
       use local_arrays, only: qt,dq,rhs
       implicit none
       integer :: im,ip,ic,jc,kc
-      real(8) :: ugmmm,ugm2,betadx,betanl
-      real(8), dimension(nr,nth) :: amil,acil,apil,fil
+      real(dp) :: ugmmm,ugm2,betadx,betanl
+      real(dp), dimension(nr,nth) :: amil,acil,apil,fil
 !
 !     theta: viscous term and linearised d(qt qt)/dtheta
 !

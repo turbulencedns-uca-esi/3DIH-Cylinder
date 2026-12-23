@@ -25,14 +25,14 @@
       implicit none
       integer, intent(in) :: ivar,ihead(5)
       character(*), intent(in) :: filnam,dsetname
-      real(8), intent(in) :: head(5)
-      real(8), intent(inout) :: qnew(n1,n2,kstart-1:kend+1)
+      real(dp), intent(in) :: head(5)
+      real(dp), intent(inout) :: qnew(n1,n2,kstart-1:kend+1)
       integer :: ntho,nro,nzo,n1o,n2o,n3o,nrn
       integer :: i,j,k,io,ip,k1,k2,npl,l
       integer :: i0(nth),i1(nth),j0(n2),k0(kstart:kend)
-      real(8) :: wt(nth),wr(n2),wz(kstart:kend),x,s,ab(0:1),wall
-      real(8), allocatable :: old(:,:,:),qold(:,:,:)
-      real(8), allocatable :: rco(:),zzo(:),ro_(:),zo(:)
+      real(dp) :: wt(nth),wr(n2),wz(kstart:kend),x,s,ab(0:1),wall
+      real(dp), allocatable :: old(:,:,:),qold(:,:,:)
+      real(dp), allocatable :: rco(:),zzo(:),ro_(:),zo(:)
 
       n1o=ihead(1); n2o=ihead(2); n3o=ihead(3)
       ntho=n1o-1; nro=n2o-1; nzo=n3o-1
@@ -64,9 +64,9 @@
       s=0.5d0
       if(ivar.eq.1) s=0.d0
       do i=1,nth
-        x=(dble(i-1)+s)*dble(ntho)/dble(nth)-s
+        x=(real(i-1,dp)+s)*real(ntho,dp)/real(nth,dp)-s
         io=floor(x)
-        wt(i)=x-dble(io)
+        wt(i)=x-real(io,dp)
         i0(i)=modulo(io,ntho)+1
         i1(i)=modulo(io+1,ntho)+1
       enddo
@@ -145,11 +145,12 @@
 !     Interval i0 with x(i0) <= x0 <= x(i0+1), and the weight of x(i0+1)
 
       subroutine Bracket(n,x,x0,i0,w)
+      use precision_mod, only: dp
       implicit none
       integer, intent(in) :: n
-      real(8), intent(in) :: x(0:n),x0
+      real(dp), intent(in) :: x(0:n),x0
       integer, intent(out) :: i0
-      real(8), intent(out) :: w
+      real(dp), intent(out) :: w
 
       i0=0
       do while(i0.lt.n-1)

@@ -16,7 +16,7 @@
       use local_arrays, only: qt,qr,qz,temp
       implicit none
       integer :: ihead(5),u,ios,nk
-      real(8) :: head(5)
+      real(dp) :: head(5)
 !
 !     header, on rank 0: grid points, radius, time and stretching, and
 !     the height (missing in files of older versions)
@@ -79,7 +79,7 @@
 
       subroutine ReadOne(filnam,dsetname,var)
       character(*), intent(in) :: filnam,dsetname
-      real(8), intent(inout) :: var(n1,n2,kstart:kend)
+      real(dp), intent(inout) :: var(n1,n2,kstart:kend)
       call HdfSlab(.false.,.false.,filnam,dsetname,3,(/n1,n2,nz/), &
                    (/n1,n2,nk/),(/0,0,kstart-1/),n1*n2*nk,var)
       end subroutine ReadOne

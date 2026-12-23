@@ -17,8 +17,8 @@
       implicit none
       integer :: ic,jc,kc
       integer :: km,kp,jp,jmm,jpp,ipp,imm
-      real(8)    :: h32,h33
-      real(8)    :: densit
+      real(dp)    :: h32,h33
+      real(dp)    :: densit
 !
 !     h term for the qz momentum equation at i+1/2,j+1/2,k
 !
@@ -59,7 +59,7 @@
 !
 !  add the buoyancy term
 !
-            densit=(temp(ic,jc,kc)+temp(ic,jc,km))*0.5d0*dble(ibuo)
+            densit=(temp(ic,jc,kc)+temp(ic,jc,km))*0.5d0*real(ibuo,dp)
 !
       qcap(ic,jc,kc)=-(h32+h33)+densit
       enddo

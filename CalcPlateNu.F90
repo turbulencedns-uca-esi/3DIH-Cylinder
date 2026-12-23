@@ -17,9 +17,9 @@
       use local_arrays, only: temp
       implicit none
       integer :: ic,jc,kc
-      real(8) :: my_sum(4),glob(4),my_ext(2),ext(2)
-      real(8) :: tmax_,tmin_,tt,vol,fac2,surf
-      real(8) :: del1,del2,del1n,del2n,grlow,grupp
+      real(dp) :: my_sum(4),glob(4),my_ext(2),ext(2)
+      real(dp) :: tmax_,tmin_,tt,vol,fac2,surf
+      real(dp) :: del1,del2,del1n,del2n,grlow,grupp
 
       tmax_=-huge(1.d0)
       tmin_=huge(1.d0)

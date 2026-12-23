@@ -75,10 +75,11 @@
 !     neighbouring slabs. The planes outside the walls are not touched.
 
       subroutine update_both_ghosts(n1,n2,q)
+      use precision_mod, only: dp
       use mpih
       use mpi_param, only: kstart,kend
       implicit none
-      real(8), allocatable, dimension(:,:,:) :: q
+      real(dp), allocatable, dimension(:,:,:) :: q
       integer :: n1,n2
       integer :: nplane,my_down,my_up
       integer, parameter :: tag=1
@@ -105,10 +106,11 @@
 !     Fill only the upper ghost plane, kend+1
 
       subroutine update_upper_ghost(n1,n2,q)
+      use precision_mod, only: dp
       use mpih
       use mpi_param, only: kstart,kend
       implicit none
-      real(8), allocatable, dimension(:,:,:) :: q
+      real(dp), allocatable, dimension(:,:,:) :: q
       integer :: n1,n2
       integer :: nplane,my_down,my_up
       integer, parameter :: tag=1
@@ -131,10 +133,11 @@
 !     Fill only the lower ghost plane, kstart-1
 
       subroutine update_lower_ghost(n1,n2,q)
+      use precision_mod, only: dp
       use mpih
       use mpi_param, only: kstart,kend
       implicit none
-      real(8), allocatable, dimension(:,:,:) :: q
+      real(dp), allocatable, dimension(:,:,:) :: q
       integer :: n1,n2
       integer :: nplane,my_down,my_up
       integer, parameter :: tag=1

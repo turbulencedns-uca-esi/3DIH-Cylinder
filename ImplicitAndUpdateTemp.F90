@@ -16,10 +16,10 @@
       use local_arrays, only: temp,dq,hro,ruro,rhs
       implicit none
       integer :: ic,jc,kc,km,kp,jpp,jmm,ipp,imm
-      real(8) :: udx1,udx1q
-      real(8) :: dq31,dq32,dq33,dcq3,h31
-      real(8) :: aap,aac,aam
-      real(8) :: alpec,del1,del2,wlow,wupp
+      real(dp) :: udx1,udx1q
+      real(dp) :: dq31,dq32,dq33,dcq3,h31
+      real(dp) :: aap,aac,aam
+      real(dp) :: alpec,del1,del2,wlow,wupp
 
       alpec=al/pec
 !

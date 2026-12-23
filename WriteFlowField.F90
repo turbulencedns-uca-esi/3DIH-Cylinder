@@ -40,7 +40,7 @@
 
       subroutine WriteOne(filnam,dsetname,var)
       character(*), intent(in) :: filnam,dsetname
-      real(8), intent(inout) :: var(n1,n2,kstart:kend)
+      real(dp), intent(inout) :: var(n1,n2,kstart:kend)
       integer :: nk
       nk=kend-kstart+1
       call HdfSlab(.true.,.true.,filnam,dsetname,3,(/n1,n2,nz/), &

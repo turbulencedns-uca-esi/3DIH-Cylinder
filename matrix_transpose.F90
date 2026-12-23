@@ -13,17 +13,18 @@
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
       subroutine PackZ_UnpackPhi(n1,n2,n3,aa,bb)
+      use precision_mod, only: dp
       use mpih
       use mpi_param
       use param, only: nth,nz
       implicit none
       integer :: n1,n2,n3
       integer :: n1p
-      real(8), allocatable, dimension(:,:,:) :: aa, bb
-      real(8), allocatable, dimension(:) :: sbuf,rbuf
+      real(dp), allocatable, dimension(:,:,:) :: aa, bb
+      real(dp), allocatable, dimension(:) :: sbuf,rbuf
       integer, allocatable, dimension(:) :: aai, aak
       integer, allocatable, dimension(:) :: dispi, dispk
-      integer :: dp,dz,offsetp,offsetz
+      integer :: dpp,dz,offsetp,offsetz
       integer :: i,j,k,kk,nc
       integer :: merr
 
@@ -59,11 +60,11 @@
 
       nc=0
       do kk = 0, numtasks-1
-        dp= counti(kk)
+        dpp= counti(kk)
         offsetp = offseti(kk)
         do k = kstart,kend
           do j=1,n2
-            do i = 1,dp
+            do i = 1,dpp
               sbuf(nc) = aa(i+offsetp,j,k)
               nc=nc+1
             enddo
@@ -107,17 +108,18 @@
 
       end subroutine PackZ_UnpackPhi
       subroutine PackPhi_UnpackZ(n1,n2,n3,aa,bb)
+      use precision_mod, only: dp
       use mpih
       use mpi_param
       use param, only: nth, nz
       implicit none
       integer :: n1,n2,n3
       integer :: n1p
-      real(8), allocatable, dimension(:,:,:) :: aa, bb
-      real(8), allocatable, dimension(:) :: sbuf,rbuf
+      real(dp), allocatable, dimension(:,:,:) :: aa, bb
+      real(dp), allocatable, dimension(:) :: sbuf,rbuf
       integer, allocatable, dimension(:) :: aai, aak
       integer, allocatable, dimension(:) :: dispi, dispk
-      integer :: dp,dz,offsetp,offsetz
+      integer :: dpp,dz,offsetp,offsetz
       integer :: i,j,k,kk,nc
       integer :: merr
 
@@ -172,11 +174,11 @@
 !if (myid .eq. 0) write(*,*)ierr
       nc=0
       do kk = 0, numtasks-1
-        dp= counti(kk)
+        dpp= counti(kk)
         offsetp = offseti(kk)
         do k = kstart,kend
           do j=1,n2
-            do i = 1,dp
+            do i = 1,dpp
               bb(i+offsetp,j,k) = rbuf(nc)
               nc=nc+1
             enddo
@@ -196,13 +198,14 @@
 
       end subroutine PackPhi_UnpackZ
       subroutine PackZ_UnpackR(n1,n2,n3,aa,bb)
+      use precision_mod, only: dp
       use mpih
       use mpi_param
       use param, only: nr,nz
       implicit none
       integer :: n1,n2,n3
-      real(8), allocatable, dimension(:,:,:) :: aa, bb
-      real(8), allocatable, dimension(:) :: sbuf,rbuf
+      real(dp), allocatable, dimension(:,:,:) :: aa, bb
+      real(dp), allocatable, dimension(:) :: sbuf,rbuf
       integer, allocatable, dimension(:) :: aaj, aak
       integer, allocatable, dimension(:) :: dispj, dispk
       integer :: dr,dz,offsetr,offsetz
@@ -282,13 +285,14 @@
       end subroutine PackZ_UnpackR
 
       subroutine PackR_UnpackZ(n1,n2,n3,aa,bb)
+      use precision_mod, only: dp
       use mpih
       use mpi_param
       use param, only: nr,nz
       implicit none
       integer :: n1,n2,n3
-      real(8), allocatable, dimension(:,:,:) :: aa, bb
-      real(8), allocatable, dimension(:) :: sbuf,rbuf
+      real(dp), allocatable, dimension(:,:,:) :: aa, bb
+      real(dp), allocatable, dimension(:) :: sbuf,rbuf
       integer, allocatable, dimension(:) :: aaj, aak
       integer, allocatable, dimension(:) :: dispj, dispk
       integer :: dr,dz,offsetr,offsetz

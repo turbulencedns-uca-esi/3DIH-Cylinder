@@ -6,7 +6,7 @@ type: software
 authors:
   - family-names: Ostilla-Mónico
     given-names: Rodolfo
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-23
 license: MIT
 doi: 10.5281/zenodo.25568426
@@ -49,3 +49,18 @@ references:
     end: 414
     year: 1996
     doi: 10.1006/jcph.1996.0033
+  - type: article
+    title: "Wall modes in rotating penetrative internally heated convection"
+    authors:
+      - family-names: Tarditti
+        given-names: G. A.
+      - family-names: Ostilla-Mónico
+        given-names: Rodolfo
+      - family-names: Arslan
+        given-names: A.
+    journal: arXiv
+    year: 2026
+    url: "https://arxiv.org/abs/2610.36928"
+    identifiers:
+      - type: other
+        value: "arXiv:2610.36928"

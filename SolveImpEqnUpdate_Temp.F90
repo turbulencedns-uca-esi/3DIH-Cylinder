@@ -15,8 +15,8 @@
       use local_arrays, only: qt,temp,rhs
       implicit none
       integer :: ip,ic,jc,kc
-      real(8) :: ugmmm,ugm2,betadx,betanl
-      real(8), dimension(nr,nth) :: amil,acil,apil,fil
+      real(dp) :: ugmmm,ugm2,betadx,betanl
+      real(dp), dimension(nr,nth) :: amil,acil,apil,fil
 !
 !     theta: diffusion and d(qt T)/dtheta with the corrected qt
 !

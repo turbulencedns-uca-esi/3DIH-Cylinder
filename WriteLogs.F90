@@ -14,7 +14,7 @@
       use param
       use mpih
       implicit none
-      real(8), intent(in) :: cflm
+      real(dp), intent(in) :: cflm
 
       if(myid.ne.master) return
       write(6,'(a,i9,a,es13.5)') ' ---- step ',ntime,'   time ',time

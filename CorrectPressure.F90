@@ -15,7 +15,7 @@
       use local_arrays, only: pr,dph
       implicit none
       integer :: kp,km,jm,jp,im,ip,ic,jc,kc
-      real(8)    :: be
+      real(dp)    :: be
 !
 !    the pressure is evaluated at the center of the box.
 !

@@ -17,7 +17,7 @@
       implicit none
       integer :: ic,jc,kc
       integer :: kpp,km,kp,jp,jmm,jpp,ipp,imm
-      real(8)    :: h32,h33
+      real(dp)    :: h32,h33
 !
 !     h term for the temperature equation at i+1/2,j+1/2,k+1/2
 !

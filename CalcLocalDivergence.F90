@@ -16,7 +16,7 @@
       use local_arrays, only: qt,qr,qz,dph
       implicit none
       integer :: ic,ip,jc,jp,kc,kp
-      real(8)    :: usdtal,dqcap
+      real(dp)    :: usdtal,dqcap
 !
       usdtal = 1.d0/(dt*al)
 

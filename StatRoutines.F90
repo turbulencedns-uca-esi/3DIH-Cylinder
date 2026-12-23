@@ -43,12 +43,12 @@
       use local_arrays, only: qt,qr,qz,temp
       use stat_arrays
       implicit none
-      real(8) :: my_rms(3),rms(3),s1,s2,s3
-      real(8) :: lvol,usnth,volt,fac,vt,vr,vz,tt
+      real(dp) :: my_rms(3),rms(3),s1,s2,s3
+      real(dp) :: lvol,usnth,volt,fac,vt,vr,vz,tt
       integer :: i,j,k
 
       timeint_cdsp=timeint_cdsp+1
-      usnth=1.d0/dble(nth)
+      usnth=1.d0/real(nth,dp)
       s1=0.d0
       s2=0.d0
       s3=0.d0
@@ -149,7 +149,7 @@
       subroutine OneField(newfile,dsetname,var)
       logical, intent(in) :: newfile
       character(*), intent(in) :: dsetname
-      real(8), intent(inout) :: var(nr,kstart:kend)
+      real(dp), intent(inout) :: var(nr,kstart:kend)
       integer :: nk
       nk=kend-kstart+1
       call HdfSlab(lwrite,newfile,'stafield_data.h5',dsetname,2, &

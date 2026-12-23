@@ -17,8 +17,8 @@
       implicit none
       integer, parameter :: FFTW_ESTIMATE=64
       integer :: ic,jc,jp,kc,j,k,info
-      real(8) :: a22icc,a22icp,a33icc,a33icp,ugmmm
-      real(8), allocatable :: off(:),work(:),vec(:,:)
+      real(dp) :: a22icc,a22icp,a33icc,a33icp,ugmmm
+      real(dp), allocatable :: off(:),work(:),vec(:,:)
 
       call dfftw_plan_dft_r2c_1d(fwd_plan,nth,xr,xa,FFTW_ESTIMATE)
       call dfftw_plan_dft_c2r_1d(bck_plan,nth,xa,xr,FFTW_ESTIMATE)
@@ -26,7 +26,7 @@
 !     modified wave number of the second difference in theta
 !
       do ic=1,n1mh
-        ak1(ic)=2.d0*(1.d0-dcos(dble(ic-1)*2.d0*pi/dble(nth)))*dx1q
+        ak1(ic)=2.d0*(1.d0-dcos(real(ic-1,dp)*2.d0*pi/real(nth,dp)))*dx1q
       enddo
 !
 !     tridiagonal matrix coefficients in r, with zero normal derivative

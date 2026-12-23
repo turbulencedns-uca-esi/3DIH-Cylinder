@@ -16,9 +16,9 @@
       integer :: i,j,k
 
 !     inverse of the computational grid spacing in theta, r and z
-      dx1 = 1.d0/(2.d0*pi/dble(nth))
-      dx2 = 1.d0/(1.d0/dble(nr))
-      dx3 = 1.d0/(1.d0/dble(nz))
+      dx1 = 1.d0/(2.d0*pi/real(nth,dp))
+      dx2 = 1.d0/(1.d0/real(nr,dp))
+      dx3 = 1.d0/(1.d0/real(nz,dp))
       dx1q = dx1*dx1
       dx2q = dx2*dx2
       dx3q = dx3*dx3
@@ -28,10 +28,10 @@
 !     AZIMUTHAL COORDINATE (uniform): thetac at faces, thetam at centres
 !
       do i=1,n1
-        thetac(i)= dble(i-1)/dx1
+        thetac(i)= real(i-1,dp)/dx1
       end do
       do i=1,nth
-        thetam(i)= (dble(i-1)+0.5d0)/dx1
+        thetam(i)= (real(i-1,dp)+0.5d0)/dx1
       end do
 !
 !     RADIAL COORDINATE and its metric factors
@@ -102,22 +102,23 @@
 !                 clusters the points at the side wall only
 
       subroutine RadialGrid(n,radius,kstr,strb,x)
+      use precision_mod, only: dp
       use param, only: pi
       implicit none
       integer, intent(in) :: n,kstr
-      real(8), intent(in) :: radius,strb
-      real(8), intent(out) :: x(n)
+      real(dp), intent(in) :: radius,strb
+      real(dp), intent(out) :: x(n)
       integer :: j
-      real(8) :: eta,rgl,dru
+      real(dp) :: eta,rgl,dru
 
       if (kstr.eq.0) then
         do j=1,n
-          x(j)=radius*(dble(j-1)/dble(n-1))
+          x(j)=radius*(real(j-1,dp)/real(n-1,dp))
         end do
       else
-        dru = 2.d0/dble(2*(n-1))
+        dru = 2.d0/real(2*(n-1),dp)
         do j=1,n
-          eta = -1.d0 + dble(n+j-2)*dru
+          eta = -1.d0 + real(n+j-2,dp)*dru
           rgl = dsin(0.5d0*pi*eta)
           x(j) = strb*rgl + (1.d0-strb)*eta
           x(j) = ((0.5d0*x(j) + 0.5d0)-0.5d0)*radius*2.d0
@@ -138,24 +139,25 @@
 !                 Lobatto points
 
       subroutine AxialGrid(n,height,kstr,strb,x)
+      use precision_mod, only: dp
       use param, only: pi
       implicit none
       integer, intent(in) :: n,kstr
-      real(8), intent(in) :: height,strb
-      real(8), intent(out) :: x(n)
+      real(dp), intent(in) :: height,strb
+      real(dp), intent(out) :: x(n)
       integer :: k,nclip,nmo
-      real(8) :: eta,zgl,delet
-      real(8) :: etaz(n)
+      real(dp) :: eta,zgl,delet
+      real(dp) :: etaz(n)
 
       if (kstr.eq.0) then
         do k=1,n
-          x(k)=height*(dble(k-1)/dble(n-1))
+          x(k)=height*(real(k-1,dp)/real(n-1,dp))
         enddo
       else if (kstr.eq.6) then
         nclip = int(strb)
         nmo = n+nclip+nclip
         do k=1,n
-          etaz(k)=cos(pi*(dble(k+nclip)-0.5d0)/dble(nmo))
+          etaz(k)=cos(pi*(real(k+nclip,dp)-0.5d0)/real(nmo,dp))
         end do
         delet = etaz(1)-etaz(n)
         do k=2,n-1
@@ -163,7 +165,7 @@
         end do
       else
         do k=1,n
-          eta = -1.d0 + dble(k-1)*(2.d0/dble(n-1))
+          eta = -1.d0 + real(k-1,dp)*(2.d0/real(n-1,dp))
           zgl = sin(0.5d0*pi*eta)
           x(k) = 0.5d0*height*(strb*zgl + (1.d0-strb)*eta) &
                  + 0.5d0*height
@@ -223,9 +225,9 @@
       use param
       implicit none
       integer :: jm,jc,jp,km,kc,kp
-      real(8) :: a22,a22p,a22m
-      real(8) :: a33,a33m,a33p
-      real(8) :: ugmm,del1,del2
+      real(dp) :: a22,a22p,a22m
+      real(dp) :: a33,a33m,a33p
+      real(dp) :: ugmm,del1,del2
 !
 !  *******  radial derivatives of qt, qz and temperature (cell centres)
 !

@@ -16,8 +16,8 @@
       use mpi_param, only: kstart,kend
       use local_arrays, only: qr,qz
       implicit none
-      real(8), intent(out) :: cflm
-      real(8) :: my_cflm,my_sum,qcf
+      real(dp), intent(out) :: cflm
+      real(dp) :: my_cflm,my_sum,qcf
       integer :: i,j,k
 
       my_cflm=0.d0

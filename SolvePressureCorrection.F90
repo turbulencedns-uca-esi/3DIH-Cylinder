@@ -17,9 +17,9 @@
       use mpi_param, only: istart,iend,kstart,kend
       use local_arrays, only: dph
       implicit none
-      real(8), allocatable, dimension(:,:,:) :: dpht,coef
-      real(8), allocatable, dimension(:,:) :: up
-      real(8) :: piv,den
+      real(dp), allocatable, dimension(:,:,:) :: dpht,coef
+      real(dp), allocatable, dimension(:,:) :: up
+      real(dp) :: piv,den
       integer :: i,j,k,ldm
 !
 !     FFT in theta: the real parts of the n1mh modes are stored first,
@@ -33,7 +33,7 @@
           end do
           call dfftw_execute_dft_r2c(fwd_plan,xr,xa)
           do i=1,n1mh
-            dph(i,j,k)=dble(xa(i))/nth
+            dph(i,j,k)=real(xa(i),dp)/nth
             dph(i+n1mh,j,k)=dimag(xa(i))/nth
           end do
         end do
@@ -92,7 +92,7 @@
       do k=kstart,kend
         do j=1,nr
           do i=1,n1mh
-            xa(i)=dcmplx(dph(i,j,k),dph(i+n1mh,j,k))
+            xa(i)=cmplx(dph(i,j,k),dph(i+n1mh,j,k),dp)
           end do
           call dfftw_execute_dft_c2r(bck_plan,xa,xr)
           do i=1,nth

@@ -2,7 +2,9 @@
 #  Makefile: "make" builds the program boutnp
 #=======================================================================
 #  h5pfc is the compiler wrapper of parallel HDF5 (it calls mpif90).
-#  All run options are in input.nml: no preprocessor flags are needed.
+#  All reals are explicitly double precision (kind dp in param.F90): no
+#  flag such as -r8 or -fdefault-real-8 is needed. All run options are
+#  in input.nml.
 
 FC = h5pfc
 FFLAGS = -O3 -march=native -fallow-argument-mismatch

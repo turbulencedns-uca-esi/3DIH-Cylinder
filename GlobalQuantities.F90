@@ -15,7 +15,7 @@
       use local_arrays, only: qz,temp
       implicit none
       integer :: ic,jc,kc
-      real(8) :: my_sum(2),glob(2),wt,tt,vol,fac2
+      real(dp) :: my_sum(2),glob(2),wt,tt,vol,fac2
 
       wt=0.d0
       tt=0.d0

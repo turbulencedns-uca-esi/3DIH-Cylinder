@@ -15,7 +15,7 @@
       use mpi_param, only: kstart,kend
       use local_arrays, only: qt,qr,qz
       implicit none
-      real(8) :: my_vmax(3),v1,v2,v3,my_sum
+      real(dp) :: my_vmax(3),v1,v2,v3,my_sum
       integer :: i,j,k
 
       v1=0.d0

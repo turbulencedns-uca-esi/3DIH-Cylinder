@@ -1,6 +1,6 @@
 ! Run parameters (Fortran namelist). Entries can come in any order
 ! inside a group, "!" starts a comment, and anything left out keeps
-! its default (see README.md).
+! its default (see docs/MANUAL.md).
 
 &grid
   nth = 64, nr = 64, nz = 64     ! cells in theta (even), r and z

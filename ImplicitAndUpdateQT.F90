@@ -17,9 +17,9 @@
       use local_arrays, only: qt,dq,pr,ru1,rhs
       implicit none
       integer :: ic,jc,kc,kp,km,jp,jm,ip,im
-      real(8)    :: h11,udx1,udx1nl,udx1q,dcq1,dpx11
-      real(8)    :: app,acc,amm,d11q1,d22q1,d33q1
-      real(8)    :: alre
+      real(dp)    :: h11,udx1,udx1nl,udx1q,dcq1,dpx11
+      real(dp)    :: app,acc,amm,d11q1,d22q1,d33q1
+      real(dp)    :: alre
 
       alre=al/ren
 !

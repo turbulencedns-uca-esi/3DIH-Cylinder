@@ -30,9 +30,9 @@
       use stat_arrays
       implicit none
       integer :: i,j,k,ip
-      real(8) :: wrl,wru,wzl,wzu
-      real(8) :: s11,s22,s33,vrc,epsu,epst,vol,volt
-      real(8) :: my_sum(2),glob(2),sumu,sumt
+      real(dp) :: wrl,wru,wzl,wzu
+      real(dp) :: s11,s22,s33,vrc,epsu,epst,vol,volt
+      real(dp) :: my_sum(2),glob(2),sumu,sumt
 
       sumu=0.d0
       sumt=0.d0
@@ -69,8 +69,8 @@
           sumu=sumu+epsu*vol
           sumt=sumt+epst*vol
           if(iostats.eq.1) then
-            disste(j,k)=disste(j,k)+epsu/dble(nth)/ren
-            dissth(j,k)=dissth(j,k)+epst/dble(nth)/pec
+            disste(j,k)=disste(j,k)+epsu/real(nth,dp)/ren
+            dissth(j,k)=dissth(j,k)+epst/real(nth,dp)/pec
           endif
         enddo
       enddo
@@ -89,12 +89,12 @@
       contains
 
 !     r d(v_theta/r)/dr + (1/r) d(v_r)/dtheta at theta face, r face jf
-      real(8) function Srt(ii,jf,kk)
+      real(dp) function Srt(ii,jf,kk)
       integer, intent(in) :: ii,jf,kk
       if(jf.eq.1) then
         Srt=0.d0
       else if(jf.eq.n2) then
-        Srt=-2.d0*qt(ii,nr,kk)*udx2c(n2)*dble(inslwr)
+        Srt=-2.d0*qt(ii,nr,kk)*udx2c(n2)*real(inslwr,dp)
       else
         Srt=rc(jf)*(qt(ii,jf,kk)*usrm(jf)-qt(ii,jf-1,kk)*usrm(jf-1)) &
             *udx2c(jf)+(qr(ii,jf,kk)-qr(imv(ii),jf,kk))*dx1*usrc(jf)**2
@@ -102,12 +102,12 @@
       end function Srt
 
 !     d(v_theta)/dz + (1/r) d(v_z)/dtheta at theta face, z face kf
-      real(8) function Stz(ii,jj,kf)
+      real(dp) function Stz(ii,jj,kf)
       integer, intent(in) :: ii,jj,kf
       if(kf.eq.1) then
-        Stz=2.d0*qt(ii,jj,1)*udx3c(1)*dble(inslws)
+        Stz=2.d0*qt(ii,jj,1)*udx3c(1)*real(inslws,dp)
       else if(kf.eq.n3) then
-        Stz=-2.d0*qt(ii,jj,nz)*udx3c(n3)*dble(inslwn)
+        Stz=-2.d0*qt(ii,jj,nz)*udx3c(n3)*real(inslwn,dp)
       else
         Stz=(qt(ii,jj,kf)-qt(ii,jj,kf-1))*udx3c(kf) &
            +(qz(ii,jj,kf)-qz(imv(ii),jj,kf))*dx1*usrm(jj)
@@ -115,16 +115,16 @@
       end function Stz
 
 !     d(v_r)/dz + d(v_z)/dr at r face jf, z face kf
-      real(8) function Srz(ii,jf,kf)
+      real(dp) function Srz(ii,jf,kf)
       integer, intent(in) :: ii,jf,kf
       Srz=0.d0
       if(jf.eq.1) return
       if(jf.eq.n2) then
-        Srz=-2.d0*qz(ii,nr,kf)*udx2c(n2)*dble(inslwr)
+        Srz=-2.d0*qz(ii,nr,kf)*udx2c(n2)*real(inslwr,dp)
       else if(kf.eq.1) then
-        Srz=2.d0*qr(ii,jf,1)*usrc(jf)*udx3c(1)*dble(inslws)
+        Srz=2.d0*qr(ii,jf,1)*usrc(jf)*udx3c(1)*real(inslws,dp)
       else if(kf.eq.n3) then
-        Srz=-2.d0*qr(ii,jf,nz)*usrc(jf)*udx3c(n3)*dble(inslwn)
+        Srz=-2.d0*qr(ii,jf,nz)*usrc(jf)*udx3c(n3)*real(inslwn,dp)
       else
         Srz=(qr(ii,jf,kf)-qr(ii,jf,kf-1))*usrc(jf)*udx3c(kf) &
            +(qz(ii,jf,kf)-qz(ii,jf-1,kf))*udx2c(jf)
@@ -132,7 +132,7 @@
       end function Srz
 
 !     dT/dr at r face jf; adiabatic side wall
-      real(8) function Gr(ii,jf,kk)
+      real(dp) function Gr(ii,jf,kk)
       integer, intent(in) :: ii,jf,kk
       Gr=0.d0
       if(jf.gt.1.and.jf.lt.n2) &
@@ -140,7 +140,7 @@
       end function Gr
 
 !     dT/dz at z face kf
-      real(8) function Gz(ii,jj,kf)
+      real(dp) function Gz(ii,jj,kf)
       integer, intent(in) :: ii,jj,kf
       if(kf.eq.1) then
         Gz=2.d0*(temp(ii,jj,1)-denbs(ii,jj))*udx3c(1)

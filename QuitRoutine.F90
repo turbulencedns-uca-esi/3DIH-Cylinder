@@ -14,8 +14,8 @@
       use param
       use mpih
       implicit none
-      real(8), intent(inout) :: tin(3)
-      real(8), intent(in) :: dmax
+      real(dp), intent(inout) :: tin(3)
+      real(dp), intent(in) :: dmax
       integer, intent(in) :: errorcode
       logical :: normalexit
       integer :: u

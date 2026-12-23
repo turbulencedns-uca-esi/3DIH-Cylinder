@@ -35,7 +35,7 @@
       use local_arrays, only: qt,qr,qz,temp
       implicit none
       integer :: nt,ntstf,errorcode
-      real(8) :: instCFL,dmax,ti(2),tin(3)
+      real(dp) :: instCFL,dmax,ti(2),tin(3)
 
       call MPI_INIT(ierr)
       call MPI_COMM_RANK(MPI_COMM_WORLD, myid, ierr)

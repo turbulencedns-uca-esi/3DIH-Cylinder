@@ -16,11 +16,11 @@
       use local_arrays, only: qr,pr,dq,rhs,dph,ru2
       implicit none
       integer :: ic,jc,kc,km,kp,jp,jm,ip,im,insy
-      real(8)    :: h21,udx1,udx2,udx1q
-      real(8)    :: d11q2,d33q2,dcq2,dpx22,q2s1
-      real(8)    :: d22q2
-      real(8)    :: aap,aac,aam
-      real(8)    :: alre
+      real(dp)    :: h21,udx1,udx2,udx1q
+      real(dp)    :: d11q2,d33q2,dcq2,dpx22,q2s1
+      real(dp)    :: d22q2
+      real(dp)    :: aap,aac,aam
+      real(dp)    :: alre
 
       alre=al/ren
 !

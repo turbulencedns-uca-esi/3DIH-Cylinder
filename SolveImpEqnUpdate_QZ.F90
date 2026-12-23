@@ -15,8 +15,8 @@
       use local_arrays, only: qt,qz,rhs
       implicit none
       integer :: ip,ic,jc,kc,km
-      real(8) :: ugmmm,ugm2,betadx,betanl
-      real(8), dimension(nr,nth) :: amil,acil,apil,fil
+      real(dp) :: ugmmm,ugm2,betadx,betanl
+      real(dp), dimension(nr,nth) :: amil,acil,apil,fil
 !
 !     theta: viscous term and d(qt qz)/dtheta with qt already updated.
 !     The plane kc=1 is the lower wall, where qz=0

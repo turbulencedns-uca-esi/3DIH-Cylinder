@@ -41,16 +41,16 @@
 
 !     entries of the old bou.in that are no longer used
       integer :: idum, icorio, ifugo, isca, nson
-      real(8) :: rdum
+      real(dp) :: rdum
 
 !     namelist entries (names as the user sees them)
       integer :: istr_r, istr_z, buoyancy
       integer :: noslip_lower, noslip_upper, noslip_side
       integer :: staread, stats, dissipation, slices, movie, movie_skip
       integer :: debug
-      real(8) :: radius, height, str_r, str_z, tout
-      real(8) :: rayleigh, prandtl, inv_ekman
-      real(8) :: z_probe(2), r_probe(3), z_slab
+      real(dp) :: radius, height, str_r, str_z, tout
+      real(dp) :: rayleigh, prandtl, inv_ekman
+      real(dp) :: z_probe(2), r_probe(3), z_slab
 
       namelist /grid/ nth, nr, nz, radius, height, istr_r, str_r, &
                       istr_z, str_z

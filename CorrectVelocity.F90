@@ -14,7 +14,7 @@
       use local_arrays, only: qt,qr,qz,dq,dph
       implicit none
       integer :: ic,im,jc,jm,kc,km
-      real(8)    :: usurm
+      real(dp)    :: usurm
 !
 !  ***********  compute the qt velocity component
 !               v1dgf=component 1 of grad(dph)

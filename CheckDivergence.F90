@@ -14,9 +14,9 @@
       use mpi_param, only: kstart,kend
       use local_arrays, only: qt,qr,qz
       implicit none
-      real(8), intent(out) :: qmax
+      real(dp), intent(out) :: qmax
       integer :: ic,jc,kc,ip
-      real(8) :: dqcap,my_qmax,my_sum
+      real(dp) :: dqcap,my_qmax,my_sum
 
       my_qmax=0.d0
       my_sum=0.d0

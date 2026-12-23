@@ -110,8 +110,8 @@
       implicit none
       character(*), intent(in) :: name
       integer, intent(in) :: nx,ny
-      real(8), intent(in) :: q(nx,ny,kstart:kend)
-      real(8) :: mysum,qsum
+      real(dp), intent(in) :: q(nx,ny,kstart:kend)
+      real(dp) :: mysum,qsum
 
       mysum=sum(q(1:nth,1:nr,:))
       call MPI_REDUCE(mysum,qsum,1,MDP,MPI_SUM,0,MPI_COMM_WORLD,ierr)

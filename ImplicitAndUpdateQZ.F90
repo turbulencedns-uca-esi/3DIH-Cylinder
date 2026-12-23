@@ -17,10 +17,10 @@
       use local_arrays, only: qz,dq,qcap, pr,ru3,rhs
       implicit none
       integer :: ic,jc,kc,km,kp,jp,jpp,jmm,ip,ipp,imm
-      real(8)    :: h31,udx1q,udx1,udx3
-      real(8)    :: dq31,dq32,dq33,dcq3,dpx33
-      real(8)    :: aap,aac,aam
-      real(8)    :: alre
+      real(dp)    :: h31,udx1q,udx1,udx3
+      real(dp)    :: dq31,dq32,dq33,dcq3,dpx33
+      real(dp)    :: aap,aac,aam
+      real(dp)    :: alre
       alre=al/ren
 !
 !  compute the rhs of the factored equation

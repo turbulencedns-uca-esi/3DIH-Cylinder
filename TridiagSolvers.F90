@@ -25,11 +25,12 @@
 !     near the axis. The loop over lines is the inner one, to vectorise.
 
       subroutine SolveImpTheta(m,n,am,ac,ap,f)
+      use precision_mod, only: dp
       implicit none
       integer, intent(in) :: m,n
-      real(8), intent(in), dimension(m,n) :: am,ac,ap
-      real(8), intent(inout) :: f(m,n)
-      real(8) :: up(m,n),z(m,n),piv
+      real(dp), intent(in), dimension(m,n) :: am,ac,ap
+      real(dp), intent(inout) :: f(m,n)
+      real(dp) :: up(m,n),z(m,n),piv
       integer :: i,j
 
 !     z is the response to the last unknown
@@ -79,9 +80,9 @@
       use local_arrays, only: rhs
       implicit none
       integer, intent(in) :: js,je
-      real(8), intent(in) :: betadx
-      real(8), intent(in), dimension(n2) :: amj,acj,apj
-      real(8) :: piv(n2),up(n2),lo(n2)
+      real(dp), intent(in) :: betadx
+      real(dp), intent(in), dimension(n2) :: amj,acj,apj
+      real(dp) :: piv(n2),up(n2),lo(n2)
       integer :: ic,jc,kc
 
       piv(js) = 1.d0/(1.d0-acj(js)*betadx)
@@ -126,10 +127,10 @@
       use local_arrays, only: rhs
       implicit none
       integer, intent(in) :: ks
-      real(8), intent(in) :: betadx
-      real(8), intent(in), dimension(n3) :: amk,ack,apk
-      real(8), allocatable, dimension(:,:,:) :: rhst
-      real(8) :: piv(n3),up(n3),lo(n3)
+      real(dp), intent(in) :: betadx
+      real(dp), intent(in), dimension(n3) :: amk,ack,apk
+      real(dp), allocatable, dimension(:,:,:) :: rhst
+      real(dp) :: piv(n3),up(n3),lo(n3)
       integer :: ic,jc,kc
 
       piv(ks) = 1.d0/(1.d0-ack(ks)*betadx)

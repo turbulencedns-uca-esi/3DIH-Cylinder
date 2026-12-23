@@ -75,7 +75,7 @@
 !     first centre above x0, or the last one
       integer function FirstAbove(n,x,x0)
       integer, intent(in) :: n
-      real(8), intent(in) :: x(n),x0
+      real(dp), intent(in) :: x(n),x0
       do FirstAbove=1,n-1
         if(x(FirstAbove).gt.x0) return
       enddo
@@ -155,7 +155,7 @@
 !     one (theta,r) plane, with the time (serial)
       subroutine WriteHorizSlab(name,var)
       character(*), intent(in) :: name
-      real(8), intent(in) :: var(nth,nr)
+      real(dp), intent(in) :: var(nth,nr)
       character(len=40) :: fslab
       fslab='stst2/'//name//ipfi//'.h5'
       call HdfCreateFile(fslab)
